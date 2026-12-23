@@ -19,22 +19,26 @@ app.post("/contact", (req, res) => {
   const message = (req.body.message || "").trim();
 
   if (!name || !email || !message) {
-    return res
-      .status(400)
-      .json({
-        ok: false,
-        error: "Please fill in your name, email and message.",
-      });
+    return res.status(400).json({
+      ok: false,
+      error: "Please fill in your name, email and message.",
+    });
   }
 
-  if (req.body.website !== undefined && req.body.website !== "") {
+  if (req.body.website === undefined || req.body.website !== "") {
     return res.json({ ok: true });
   }
 
   const elapsed = req.body.formElapsedMs;
 
-  if (typeof elapsed !== "number" || !Number.isFinite(elapsed) || elapsed < 0) {
-    return res.status(400).json({ ok: false, error: "Invalid form timing." });
+  if (elapsed !== undefined) {
+    if (
+      typeof elapsed !== "number" ||
+      !Number.isFinite(elapsed) ||
+      elapsed < 2000
+    ) {
+      return res.json({ ok: true });
+    }
   }
 
   if (elapsed < 3000) {
