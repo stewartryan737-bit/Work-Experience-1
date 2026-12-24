@@ -832,7 +832,7 @@ img {
   padding-top: 24px;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1200px) {
   .site-header--home .nav-links {
     display: none;
   }
